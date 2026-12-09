@@ -13,14 +13,13 @@
     }
   },
   "skills": [
-    "${extensionPath}${/}skills${/}cg-plan",
-    "${extensionPath}${/}skills${/}cg-config",
-    "${extensionPath}${/}skills${/}cg-cloud",
-    "${extensionPath}${/}skills${/}cg-proposals",
-    "${extensionPath}${/}skills${/}cg-create",
-    "${extensionPath}${/}skills${/}cg-extract",
+    "${extensionPath}${/}skills${/}cg-trail",
+    "${extensionPath}${/}skills${/}cg-widget",
     "${extensionPath}${/}skills${/}cg-blueprint",
-    "${extensionPath}${/}skills${/}cg-rules"
+    "${extensionPath}${/}skills${/}cg-reflect",
+    "${extensionPath}${/}skills${/}cg-project",
+    "${extensionPath}${/}skills${/}cg-rules",
+    "${extensionPath}${/}skills${/}cg-admin"
   ],
   "contextFileName": "GEMINI.md",
   "categories": [
