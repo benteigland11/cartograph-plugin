@@ -9,14 +9,14 @@ description: Performs a backward-looking implementation critique and consolidati
 
 ## 5-Point Reflection Pass
 
-1. **Inspect project trail history.** Read `.cartograph/trails.json` and run `cartograph trail status`. Note which trails built this repo, which ones are still `paused` or stale, and which widgets appear across multiple trails.
+1. **Inspect project trail history.** Read `.cartograph/trails.json` and run `cartograph trail status`. Note which trails built this repo, which ones are still `paused` or stale (clean up stale paused trails via `trail open <id>` + `trail end --abandon`, or `trail erase <id>`), and which widgets appear across multiple trails.
 
 2. **Audit `cg/` hygiene.** Run `cartograph status` to check every installed widget:
    - Locally modified widgets -> validate and `checkin` improvements, or revert accidental edits.
    - Outdated widgets -> flag for `upgrade`.
    - Unused/orphaned widgets (installed in `cg/` but never imported in app code) -> flag to `uninstall`.
 
-3. **Critique app glue across trails.** Scan recent app code (outside `cg/`) for:
+3. **Critique app glue across trails.** Scan recent app code outside `cg/` (check `git log`, grep `from cg.` / `import cg.`, and run `cartograph rules list`) for:
    - Helpers or patterns repeated across 2+ files or trails -> propose extracting via **`cg-widget`**.
    - Widgets whose boundaries ended up awkward (too coupled, too broad, or split strangely) -> propose refining and checking back in.
 

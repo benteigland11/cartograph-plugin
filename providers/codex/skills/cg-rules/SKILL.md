@@ -28,6 +28,6 @@ Empty output or empty arrays pass. Non-zero exit or invalid JSON is treated as a
 ## Workflow
 
 1. Choose the layer (`project` vs `global`) and target language(s).
-2. Inspect existing rules via `cg_rules` / `cartograph rules list` so you extend rather than overwrite.
+2. Inspect existing rules via `cg_rules` / `cartograph rules list`, and scaffold a new rule file with `cartograph rules init --language <lang>` (add `--global` for machine-global rules) so you extend rather than overwrite.
 3. Implement a fast, deterministic check (AST, file layout, config, or cross-file contract). Read `references/rule-patterns.md` for language filenames and templates.
-4. Test the rule against a real widget with `cartograph validate <widget_dir>` (verify both a failing case and a passing case).
+4. Test the rule against a real widget with `cartograph validate <widget_dir>` (verify both a passing case and a failing case; in greenfield repos with no widgets yet, test against a temporary widget copy and delete it afterward). Note: base contamination and dependency-pinning checks run *before* custom rules during `validate`, so a failing test fixture must pass base checks (e.g., pin any banned dependency in `widget.json`) to confirm your custom rule fires.

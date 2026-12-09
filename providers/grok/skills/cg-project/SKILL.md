@@ -10,7 +10,7 @@ Use `cg-project` **before** running a series of trails: when entering an unfamil
 ## Workflow
 
 1. **Orient on current state.**
-   - Inspect `.cartograph/trails.json`, `.cartograph/rules/`, and `cg/` (`cartograph status`, `cartograph trail status`).
+   - Inspect `.cartograph/trails.json`, `.cartograph/rules/`, and `cg/` (`cartograph status`, `cartograph trail status`, and `cartograph doctor` to verify language validation engines are ready).
    - If onboarding a repo that does not yet have Cartograph configured, check if `cartograph setup` is needed and confirm with the user before writing project instruction files.
 
 2. **Map domains and capabilities.**
