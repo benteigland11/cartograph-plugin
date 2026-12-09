@@ -5,7 +5,7 @@ description: Handles forward-looking project orientation, Cartograph onboarding,
 
 # cg-project: Orient, Onboard, and Map a Project into Trails
 
-Use `cg-project` **before** running a series of trails: when entering an unfamiliar Cartograph repo, bringing an existing codebase into Cartograph, or decomposing a large multi-feature initiative. (For backward-looking cleanup after building, use **`cg-reflect`**.)
+Use `cg-project` **before** running a series of trails: when entering an unfamiliar Cartograph repo, bringing an existing codebase into Cartograph, or decomposing a large multi-feature initiative. (For a single immediate feature request in a new repo, orient briefly and hand off directly to **`cg-trail`**; for backward-looking cleanup after building, use **`cg-reflect`**.)
 
 ## Workflow
 

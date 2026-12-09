@@ -32,4 +32,4 @@ Present a short, prioritized **Consolidation Plan** grouped into:
 - **Clean up** (`cg/` hygiene and stale trails)
 - **Harden** (new validation rules)
 
-Wait for user approval before making broad refactors unless the user explicitly asked to execute immediately.
+Wait for user approval before making broad refactors unless the user explicitly asked to execute immediately. When executing extractions or cleanups, wrap the work in a **`cg-trail`** (`trail begin` ... `trail end`) so the changes are recorded.

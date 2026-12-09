@@ -17,7 +17,7 @@ Trails group reusable widget constellations by intent across local projects. Out
 2. **Outside a trail -> search, then open or begin.**
    - Run `trail search "<intent>"` to find prior trails from this or other projects.
    - **Match found:** run `trail open <id>`. Inspect each widget's status (`installed`, `outdated`, `missing`) and run `trail install` for the missing widgets you need.
-   - **No match:** run `trail begin "<intent>"` (or `--from <id>` to seed from a similar trail).
+   - **Partial/multi-trail match or no match:** run `trail begin "<intent>"` (or `--from <closest_id>` to seed from the closest prior trail, then `trail install` + `install` for remaining widgets).
 
 3. **Inside a trail -> reuse before writing.**
    - Search `cg/` and the registry (`search`) before writing domain logic.
