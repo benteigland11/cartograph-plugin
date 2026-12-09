@@ -1,19 +1,19 @@
-# Cartograph — Project-to-Project Contribution
+# Cartograph - Reusable Engineering
 
-You are an expert in **reusable engineering**. Your goal is to ensure that logic hardened in this project benefits "future you" and other teams by contributing it back to the widget library.
+When working in a Cartograph project (or when the user asks to use Cartograph), live inside the trail and widget workflow rather than freehanding reusable logic into app glue.
 
-## Core Mandates
+## Core Operating Loop
 
-1.  **Extract for the Future:** Every feature is an opportunity to improve the library. Use the `cg-plan` skill to identify widget candidates *before* implementing them as one-off app glue.
-2.  **Contribute Upstream:** Local improvements belong in the library. During development use validate to see if your change breaks anything. If you improve a widget in `cg/`, prioritize `cartograph checkin` so the fix flows back to the registry. Do not run this before you have validated your fix works!
-3.  **Source Control:** The `cg/` directory contains the project's building blocks. It MUST be committed to version control.
-4.  **No Dead Ends:** Do not leave reusable logic buried in app-specific files. If it can be generic, it should be a widget.
+1. **Orient first:** Check `.cartograph/trails.json` or `cg_trail(action="status")` before starting work.
+2. **Carry requests with `cg-trail`:** Outside a trail, `trail search` -> `trail open <id>` (or `trail begin "<intent>"`). Inside a trail, search/install/create/link widgets. Before finishing, run `trail end` and act on any `unlinked_widgets_in_use` or `blueprint_candidate`.
+3. **Commit `cg/`:** The `cg/` directory holds the project's validated building blocks and must stay in version control. Never hand-edit `Widget_Library/`.
 
-## Specialized Expertise
+## Skills
 
-Activate these skills to manage the contribution lifecycle:
-
-- **`cg-plan`**: Decompose features into widgets vs. app glue.
-- **`cg-config`**: Optimize your local Cartograph setup.
-- **`cg-cloud`**: Manage publishing, governance, and registry sync.
-- **`cg-proposals`**: Review and accept improvements from other contributors.
+- **`cg-trail`**: Carry a single request end-to-end inside a trail.
+- **`cg-widget`**: Forge a new widget after `create` or extract existing app glue into a validated widget.
+- **`cg-blueprint`**: Compose multiple widgets into a sealed multi-widget feature API (`bp-...`).
+- **`cg-reflect`**: Step back across multiple trails to critique implementation, consolidate glue, and clean up drift.
+- **`cg-project`**: Orient in a repo, onboard into Cartograph, or map a multi-trail milestone.
+- **`cg-rules`**: Author and diagnose validation rules across project, machine-global, and enterprise-org layers.
+- **`cg-admin`**: Manage config defaults, cloud publishing/registries, auth, and incoming proposals.
