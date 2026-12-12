@@ -1,11 +1,13 @@
 ---
 name: cg-widget
-description: Author, extract, validate, and check in an atomic Cartograph widget. Use when a reusable, portable building block does not exist in .cartograph/library/ yet, or when extracting reusable logic out of a project or Department into Widget_Library/.
+description: Author, extract, validate, and check in an atomic Cartograph widget across any of the 19 supported engines (Python, TypeScript/JS, Angular, Flutter, PHP, Rust, Go, Nim, C#, Java, GDScript, Lean, Terraform, OpenSCAD, Blender, KiCad, SPICE, SystemVerilog). Use when building a non-trivial reusable primitive not yet in .cartograph/library/, or when extracting reusable logic out of a project or Department into Widget_Library/.
 ---
 
 # Cartograph: Atomic Widgets
 
 A widget is a single-responsibility, portable, self-contained module (`src/`, `tests/`, `examples/`, `widget.json`) with zero hardcoded machine paths, credentials, or project-specific names.
+
+Supported languages (19): `python`, `typescript`, `javascript`, `angular`, `flutter`, `php`, `rust`, `go`, `nim`, `csharp`, `java`, `gdscript`, `lean`, `terraform`, `openscad`, `blender`, `kicad`, `spice`, `systemverilog`. Run `cartograph doctor` for the live list on the current machine.
 
 ## 1. Confirm It Does Not Already Exist
 Before creating a new widget, check `.cartograph/library/<domain>/`:
