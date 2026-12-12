@@ -2,7 +2,7 @@
 
 Agent plugin for [Cartograph](https://github.com/benteigland11/Cartograph) - workstation Departments and reusable, validated widgets for AI coding agents.
 
-**Version:** 0.2.1  
+**Version:** 0.2.2  
 **Hosts:** Claude Code · Grok · Codex · Gemini CLI · OpenClaw · Antigravity
 
 ---

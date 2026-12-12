@@ -1,6 +1,6 @@
 {
   "name": "cartograph",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Departments and reusable widget library for AI agents. Link .cartograph/, funnel domain work through Departments, browse widgets on disk, install, validate, and check improvements back in. Ships MCP + cg-dept and cg-widget skills (Grok: no prompt inject hooks - skill descriptions are the always-on mode surface).",
   "author": {
     "name": "Ben Teigland",
