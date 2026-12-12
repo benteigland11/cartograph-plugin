@@ -1,7 +1,7 @@
 {
   "name": "cartograph",
   "displayName": "Cartograph",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Stop hard-won logic from disappearing. Cartograph turns project-specific work into hardened widgets that benefit 'future you' and every project that follows.",
   "author": "Ben Teigland",
   "repository": "https://github.com/benteigland11/cartograph-plugin",
@@ -13,13 +13,8 @@
     }
   },
   "skills": [
-    "${extensionPath}${/}skills${/}cg-trail",
-    "${extensionPath}${/}skills${/}cg-widget",
-    "${extensionPath}${/}skills${/}cg-blueprint",
-    "${extensionPath}${/}skills${/}cg-reflect",
-    "${extensionPath}${/}skills${/}cg-project",
-    "${extensionPath}${/}skills${/}cg-rules",
-    "${extensionPath}${/}skills${/}cg-admin"
+    "${extensionPath}${/}skills${/}cg-dept",
+    "${extensionPath}${/}skills${/}cg-widget"
   ],
   "contextFileName": "GEMINI.md",
   "categories": [

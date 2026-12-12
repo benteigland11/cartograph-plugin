@@ -1,7 +1,7 @@
 {
   "name": "cartograph",
-  "version": "0.2.0",
-  "description": "Widget library manager for AI agents. Search, install, validate, and publish reusable code components across languages and domains.",
+  "version": "0.2.1",
+  "description": "Departments and reusable widget library for AI agents. Link .cartograph/, funnel domain work through Departments, browse widgets on disk, install, validate, and check improvements back in.",
   "author": {
     "name": "Ben Teigland",
     "url": "https://github.com/benteigland11/Cartograph"

@@ -8,7 +8,7 @@
     {
       "name": "cartograph",
       "source": "./",
-      "description": "Widget library manager for AI agents. Ships Cartograph MCP and trail-centered skills (cg-trail, cg-widget, cg-blueprint, cg-reflect, cg-project, cg-rules, cg-admin)."
+      "description": "Departments and reusable widget library for AI agents. Ships Cartograph MCP and two focused skills (cg-dept, cg-widget)."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 The Cartograph agent plugin (github.com/benteigland11/cartograph-plugin):
 the `cartograph` MCP server plus the cg-* skills, packaged for Claude Code,
-Grok, Codex, Gemini, OpenClaw, and Antigravity. Current version 0.1.19.
+Grok, Codex, Gemini, OpenClaw, and Antigravity. Current version 0.2.1.
 
 ## Layout
 
@@ -15,10 +15,10 @@ Grok, Codex, Gemini, OpenClaw, and Antigravity. Current version 0.1.19.
 
 ## Skills (shipped product, not agent instructions for this repo)
 
-cg-plan (plan before implementing), cg-create (fill a scaffolded widget),
-cg-extract (pull in-tree code into a widget), cg-blueprint (compose a feature),
-cg-cloud (registry/account questions), cg-config (setup and defaults),
-cg-proposals (review proposal queue), cg-rules (author custom validation rules).
+cg-dept (primary workflow: link .cartograph/, funnel domain work through
+workstation Departments, browse widgets directly on disk, batch-install into
+cg/, and fork/diff/checkin Department improvements), cg-widget (author,
+extract, validate, and check in atomic, portable widgets).
 Each skill's frontmatter description defines when it fires and which
 sibling skill owns the neighboring case.
 
