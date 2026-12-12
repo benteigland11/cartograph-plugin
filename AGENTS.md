@@ -2,7 +2,7 @@
 
 The Cartograph agent plugin (github.com/benteigland11/cartograph-plugin):
 the `cartograph` MCP server plus the cg-* skills, packaged for Claude Code,
-Grok, Codex, Gemini, OpenClaw, and Antigravity. Current version 0.2.1.
+Grok, Codex, Gemini, OpenClaw, and Antigravity. Current version 0.2.2.
 
 ## Layout
 
