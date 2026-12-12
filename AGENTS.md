@@ -24,8 +24,9 @@ sibling skill owns the neighboring case.
 
 ## Rules
 
-- **Skills track the CLI.** When a CLI command, flag, or default changes, update
-  the affected SKILL.md in the same change. Stale skills mislead every agent
+- **Skills track the CLI.** When a CLI command, flag, default, or supported
+  language engine changes, update the affected `SKILL.md` (and `GEMINI.md`
+  language/domain list) in the same change. Stale skills mislead every agent
   that loads them.
 - **Edit the canonical `skills/` copy**, then copy that one file into
   `providers/grok/skills/<name>/` and `providers/codex/skills/<name>/`. Prefer
