@@ -1,7 +1,7 @@
 {
   "name": "cartograph",
-  "version": "0.2.0",
-  "description": "Widget library manager for AI agents. Search, install, validate, and publish reusable code components across languages and domains.",
+  "version": "0.2.1",
+  "description": "Departments and reusable widget library for AI agents. Link .cartograph/, funnel domain work through Departments, browse widgets on disk, install, validate, and check improvements back in.",
   "author": {
     "name": "Ben Teigland",
     "url": "https://github.com/benteigland11"
@@ -20,8 +20,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Cartograph",
-    "shortDescription": "Search, install, validate, and publish reusable code widgets",
-    "longDescription": "Use Cartograph to manage reusable code widgets across projects: search the registry before writing new logic, install existing widgets, validate local changes, check improvements back into the library, and publish through the Cartograph cloud workflow.",
+    "shortDescription": "Departments and reusable widget library for AI agents",
+    "longDescription": "Use Cartograph to compound engineering work across projects: link .cartograph/, funnel domain work through workstation Departments, discover reusable widgets directly on disk, batch-install into cg/, validate changes, and check improvements back in.",
     "developerName": "Ben Teigland",
     "category": "Coding",
     "capabilities": [
@@ -33,9 +33,9 @@
     "privacyPolicyURL": "https://github.com/benteigland11/cartograph-plugin",
     "termsOfServiceURL": "https://github.com/benteigland11/cartograph-plugin/blob/main/LICENSE",
     "defaultPrompt": [
-      "Plan this feature into reusable widgets.",
-      "Check my Cartograph setup.",
-      "Review pending widget proposals."
+      "Link .cartograph/ and check available Departments and widgets for this task.",
+      "Extract this reusable module into a validated Cartograph widget.",
+      "Fork and improve the matching Department with our local fixes."
     ],
     "brandColor": "#2563EB",
     "composerIcon": "./assets/cartograph-small.svg",

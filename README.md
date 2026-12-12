@@ -1,8 +1,8 @@
 # Cartograph plugin
 
-Agent plugin for [Cartograph](https://github.com/benteigland11/Cartograph) — reusable, validated widgets for AI coding agents.
+Agent plugin for [Cartograph](https://github.com/benteigland11/Cartograph) - workstation Departments and reusable, validated widgets for AI coding agents.
 
-**Version:** 0.2.0  
+**Version:** 0.2.1  
 **Hosts:** Claude Code · Grok · Codex · Gemini CLI · OpenClaw · Antigravity
 
 ---
@@ -11,46 +11,40 @@ Agent plugin for [Cartograph](https://github.com/benteigland11/Cartograph) — r
 
 | Piece | Purpose |
 | --- | --- |
-| **MCP server** | Search, install, create, validate, checkin widgets and blueprints |
-| **Skills** | Always-on skill menu + workflows (`cg-plan`, `cg-create`, `cg-blueprint`, `cg-rules`, …) |
-| **Hooks** | **Claude / Codex only** — per-prompt skills reminder (where inject works) |
+| **MCP server** | Link `.cartograph/`, manage Departments (`cg_dept`), batch-install, create, validate, and check in widgets (`cartograph-mcp >= 0.5.0`) |
+| **Skills** | Two focused workflows (`cg-dept`, `cg-widget`) that stay on every turn |
+| **Hooks** | **Claude / Codex only** - per-prompt skills reminder (where inject works) |
 
-### Skills (every host — primary “Cartograph mode” surface)
+### Skills (every host - primary "Cartograph mode" surface)
 
-Skill **descriptions** are listed every turn. That is how Grok (and all hosts) stay in widget-first mode without freehand free-for-all.
+Skill **descriptions** are listed every turn. That is how Grok (and all hosts) stay in Department-and-widget-first mode without freehanding everything from scratch.
 
 | Skill | When to use it |
 | --- | --- |
-| **cg-plan** | Before implementing a feature — leaves + optional blueprint; install / improve / create |
-| **cg-create** | After `create` scaffolds a **widget** — design API, fill, validate |
-| **cg-blueprint** | Compose widgets into a reusable multi-widget **feature** (`bp-…`) |
-| **cg-extract** | Existing or freehanded app code → widgets (onboard / recover) |
-| **cg-rules** | Encode durable conventions as custom validate/checkin rules (project/global) |
-| **cg-config** | Defaults, profiles, “how should I set Cartograph up?” |
-| **cg-cloud** | Publish, governance, registries, login, adopt/sync |
-| **cg-proposals** | Review / accept / reject proposals on widgets you own |
+| **cg-dept** | Primary workflow: link `.cartograph/`, funnel domain work through workstation Departments (`.cartograph/departments/`), discover widgets directly on disk (`.cartograph/library/`), batch-install into `cg/`, and promote domain fixes back via `dept fork` / `diff` / `checkin` |
+| **cg-widget** | Author, extract, validate, and check in an atomic, portable widget (`create` -> `validate` -> `checkin`) when no matching primitive exists in `.cartograph/library/` |
 
 ### Hooks (host-dependent)
 
 | Host | UserPromptSubmit inject |
 | --- | --- |
-| **Claude Code** | Yes — `additionalContext` / structured JSON via `skills-nudge.sh` |
+| **Claude Code** | Yes - `additionalContext` / structured JSON via `skills-nudge.sh` |
 | **Codex** | Yes if the host applies hook stdout (ships same Claude-shaped nudge) |
-| **Grok Build** | **No** — harness runs the hook but **ignores stdout** on passive events (official docs). Grok package ships **no hooks** so we don’t fake success. |
+| **Grok Build** | **No** - harness runs the hook but **ignores stdout** on passive events (official docs). Grok package ships **no hooks** so we don't fake success. |
 
 **Claude SessionStart** may `pip install` `cartograph-mcp` into plugin data if missing.
 
 ---
 
-## Grok: how “always Cartograph” works without inject
+## Grok: how "always Cartograph" works without inject
 
-Grok’s public hooks contract: only `PreToolUse` uses stdout for decisions; for passive events (including `UserPromptSubmit`), **stdout is ignored**. Probes confirmed `systemMessage`, plain text, and `hookSpecificOutput.additionalContext` all fire successfully and **do not** reach the model.
+Grok's public hooks contract: only `PreToolUse` uses stdout for decisions; for passive events (including `UserPromptSubmit`), **stdout is ignored**. Probes confirmed `systemMessage`, plain text, and `hookSpecificOutput.additionalContext` all fire successfully and **do not** reach the model.
 
 So the Grok package is **MCP + skills only**:
 
-1. **Strong skill descriptions** (always in the skills menu) — mode gate.
-2. **MCP tools** — daily driver for search/install/create/validate/checkin.
-3. **Optional project rules** (not in the plugin) — for local max, add `.grok/rules/cartograph-mode.md` or a short block in `AGENTS.md` so instructions co-exist with every session in that repo.
+1. **Strong skill descriptions** (always in the skills menu) - mode gate (`cg-dept`, `cg-widget`).
+2. **Filesystem-first discovery + MCP tools** - browse `.cartograph/departments/` and `.cartograph/library/` directly on disk (`ls`, `rg -L`), then use MCP (`cg_dept`, `cg_registry`, `cg_create`, `cg_validate`, `cg_checkin`) for mutations.
+3. **Optional project rules** (not in the plugin) - for local max, add `.grok/rules/cartograph-mode.md` or a short block in `AGENTS.md` so instructions co-exist with every session in that repo.
 
 Do **not** rely on UserPromptSubmit for Grok mode pressure.
 
@@ -112,12 +106,12 @@ grok plugin marketplace update
 Confirm:
 
 ```text
-/plugins  → cartograph enabled, skills listed, hooks count 0
-/skills   → cg-plan, cg-create, cg-extract, …
-/mcps     → cartograph
+/plugins  -> cartograph enabled, skills listed, hooks count 0
+/skills   -> cg-dept, cg-widget
+/mcps     -> cartograph
 ```
 
-If an older install still shows a UserPromptSubmit cartograph hook: uninstall, reinstall **0.1.11+**, `/hooks` → `r` or new session.
+If an older install still shows a UserPromptSubmit cartograph hook: uninstall, reinstall **0.2.1+**, `/hooks` -> `r` or new session.
 
 ### Codex
 
@@ -159,26 +153,27 @@ openclaw gateway restart
 
 ## Quick start (after install)
 
-> I want to add HTTP retries with backoff. What should be widgets?
+> Link `.cartograph/` and check what Departments and widgets we have for this project.
 
-→ **cg-plan** (search → install / improve / create)
+-> **cg-dept** (`cartograph link` -> `.cartograph/departments/` + `.cartograph/library/` -> batch `cartograph install`)
 
-> Widgetize this module — give the project Cartograph flavor.
+> Extract this reusable helper into a validated Cartograph widget.
 
-→ **cg-extract**
+-> **cg-widget** (`create` -> implement -> `validate` -> `checkin`)
 
-> Finish the scaffold I just created under `cg/…`.
+> Promote our improved renderer preset back into the Department.
 
-→ **cg-create**
+-> **cg-dept** (`dept fork` -> edit/test -> `dept diff` -> `dept checkin`)
 
 ---
 
 ## What Cartograph is
 
-Widgets are proven modules: code + tests + examples + metadata.  
-Layout: `cg/<domain>-<name>-<language>/` (e.g. `backend-retry-backoff-python`).
+Cartograph compounds engineering work through two layers:
+- **Departments (`.cartograph/departments/<domain>/`)**: cohesive, workstation-wired domain workshops (binaries, assets, presets, validators, review benches, playbooks).
+- **Widgets (`.cartograph/library/<domain>/<widget_id>/`)**: atomic, portable, validated modules (`src/`, `tests/`, `examples/`, `widget.json`) installed into `cg/`.
 
-Agents should **search → install/extend → glue**, and only **create** when nothing fits.  
+Agents link `.cartograph/`, funnel domain work through Departments, browse `.cartograph/library/` directly on disk, batch-install matches into `cg/`, and check improvements back in.  
 CLI reference: [Cartograph](https://github.com/benteigland11/Cartograph).
 
 ---
@@ -186,7 +181,7 @@ CLI reference: [Cartograph](https://github.com/benteigland11/Cartograph).
 ## Repo layout
 
 ```text
-skills/                 Shared skill bodies (canonical)
+skills/                 Shared skill bodies (canonical: cg-dept, cg-widget)
 hooks/                  Claude/Codex UserPromptSubmit: skills-nudge.sh
 .claude-plugin/         Claude marketplace + SessionStart + nudge
 .grok-plugin/           Grok root manifest (skills + MCP only)
